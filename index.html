@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अमित राज कार्टून स्टोर | ₹2 से ₹10 में कार्टून कैरेक्टर और बैकग्राउंड</title>
+  <style>
+    :root {
+      --primary: #ff5722;
+      --primary-dark: #e64a19;
+      --secondary: #00b894;
+      --accent: #ffcc00;
+      --bg: #fff8f0;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* हेडर */
+    header {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(255, 87, 34, 0.3);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--accent);
+      color: #111;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* फ़िल्टर बटन */
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* प्रोडक्ट ग्रिड */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f3e8dd;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 180px;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #16a34a;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .buy-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .buy-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* पेमेंट पॉपअप (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .modal-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #16a34a;
+      margin-bottom: 12px;
+    }
+
+    .qr-box {
+      background: #f9fafb;
+      border: 2px dashed #d1d5db;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .qr-box img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .upi-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #374151;
+    }
+
+    .steps-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .wa-btn:hover {
+      background: #1ebe5d;
+    }
+
+    /* फुटर */
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      margin-top: 32px;
+      background: #1f2937;
+      color: #e5e7eb;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #4ade80;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎨 अमित राज कार्टून स्टोर</h1>
+    <p>यूट्यूब कार्टून वीडियो के लिए सस्ते PNG कैरेक्टर, बैकग्राउंड और प्रॉप</p>
+    <div class="badge">सिर्फ ₹2 से ₹10 में • तुरंत WhatsApp डिलीवरी</div>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">सभी (All)</button>
+      <button class="filter-btn" onclick="filterProducts('character', this)">कैरेक्टर</button>
+      <button class="filter-btn" onclick="filterProducts('background', this)">बैकग्राउंड</button>
+      <button class="filter-btn" onclick="filterProducts('prop', this)">प्रॉप / बोर्ड</button>
+    </div>
+
+    <div id="productGrid" class="grid"></div>
+  </main>
+
+  <!-- पेमेंट और QR पॉपअप -->
+  <div id="paymentModal" class="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <button class="close-btn" onclick="closeModal()">×</button>
+      <h2 id="modalTitle">प्रोडक्ट का नाम</h2>
+      <div class="modal-price" id="modalPrice">₹5</div>
+
+      <div class="qr-box">
+        <img id="modalQr" src="qr.png" alt="UPI QR कोड" onerror="this.src='https://via.placeholder.com/190x190.png?text=UPI+QR+Code'" />
+        <div class="upi-text" id="modalUpi">UPI ID: यहाँ अपना UPI लिखें</div>
+      </div>
+
+      <p class="steps-note">
+        1. PhonePe / GPay से ऊपर दिए गए QR पर पेमेंट करें।<br />
+        2. पेमेंट का स्क्रीनशॉट लेकर नीचे WhatsApp बटन दबाएं।
+      </p>
+
+      <a id="waLink" href="#" target="_blank" class="wa-btn">
+        ✅ WhatsApp पर स्क्रीनशॉट भेजें
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 अमित राज कार्टून स्टोर | संपर्क (WhatsApp): <a href="https://wa.me/919219868331">+91 9219868331</a></p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. अपनी सेटिंग यहाँ बदलें
+    // ==========================================
+    const whatsappNumber = "919219868331"; // आपका WhatsApp नंबर
+    const upiId = "9219868331@ybl";        // यहाँ अपनी असली UPI ID लिखें
+    const customQrImageUrl = "qr.png";     // अपने फ़ोल्डर में QR फोटो का नाम qr.png रखें
+
+    // ==========================================
+    // 2. यहाँ अपने कैरेक्टर, बैकग्राउंड और कीमत बदलें
+    // ==========================================
+    const products = [
+      {
+        id: 1,
+        name: "कल्लू भांजा कार्टून कैरेक्टर",
+        category: "character",
+        price: 10,
+        desc: "अलग-अलग बॉडी पार्ट्स (हाथ, पैर, सिर, आँखें) PNG में",
+        image: "kallu.png"
+      },
+      {
+        id: 2,
+        name: "गाँव का चौराहा बैकग्राउंड",
+        category: "background",
+        price: 5,
+        desc: "16:9 HD चटकार रंगों वाला कार्टून बैकग्राउंड",
+        image: "village-bg.jpg"
+      },
+      {
+        id: 3,
+        name: "गरम समोसे का ठेला",
+        category: "prop",
+        price: 5,
+        desc: "पारदर्शी PNG में समोसे वाला ठेला",
+        image: "samosa-stall.png"
+      },
+      {
+        id: 4,
+        name: "₹10 में कलेजी रोटी बोर्ड",
+        category: "prop",
+        price: 2,
+        desc: "HD साइन बोर्ड PNG फ़ाइल",
+        image: "board.png"
+      },
+      {
+        id: 5,
+        name: "फूफा जी कैरेक्टर पैक",
+        category: "character",
+        price: 10,
+        desc: "कॉमेडी एक्सप्रेशन के साथ पूरा PNG पैक",
+        image: "fufa.png"
+      },
+      {
+        id: 6,
+        name: "कच्चा घर और आंगन बैकग्राउंड",
+        category: "background",
+        price: 5,
+        desc: "गाँव की कहानियों के लिए HD बैकग्राउंड",
+        image: "home-bg.jpg"
+      }
+    ];
+
+    const categoryNames = {
+      character: "कैरेक्टर",
+      background: "बैकग्राउंड",
+      prop: "प्रॉप / बोर्ड"
+    };
+
+    const grid = document.getElementById("productGrid");
+
+    function renderProducts(filter = "all") {
+      grid.innerHTML = "";
+      const list = filter === "all"
+        ? products
+        : products.filter(p => p.category === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/400x260/fde68a/1f2937?text=${encodeURIComponent(item.name)}'" />
+            <span class="price-tag">₹${item.price}</span>
+          </div>
+          <div class="card-body">
+            <div class="cat-label">${categoryNames[item.category]}</div>
+            <div class="card-title">${item.name}</div>
+            <div class="card-desc">${item.desc}</div>
+            <button class="buy-btn" onclick="openPayment(${item.id})">
+              खरीदें (₹${item.price})
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(category);
+    }
+
+    function openPayment(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalPrice").textContent = ₹${item.price};
+      document.getElementById("modalQr").src = customQrImageUrl;
+      document.getElementById("modalUpi").textContent = UPI ID: ${upiId};
+
+      const msg = नमस्ते अमित राज कार्टून स्टोर! मुझे "${item.name}" (₹${item.price}) खरीदना है। मैंने पेमेंट कर दिया है, स्क्रीनशॉट भेज रहा हूँ।;
+      document.getElementById("waLink").href = https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)};
+
+      document.getElementById("paymentModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("paymentModal").classList.remove("show");
+    }
+
+    function closeModalOutside(event) {
+      if (event.target.id === "paymentModal") {
+        closeModal();
+      }
+    }
+
+    // शुरुआत में सभी प्रोडक्ट दिखाएं
+    renderProducts("all");
+  </script>
+</body>
+</html>
