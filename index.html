@@ -463,24 +463,20 @@
       renderProducts(category);
     }
 
-    function openPayment(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
+function openPayment(id) {
+  const item = products.find(p => p.id === id);
+  if (!item) return;
 
-      document.getElementById("modalTitle").textContent = item.name;
-      document.getElementById("modalPrice").textContent = ₹${item.price};
-      document.getElementById("modalQr").src = customQrImageUrl;
-      document.getElementById("modalUpi").textContent = UPI ID: ${upiId};
+  document.getElementById("modalTitle").textContent = item.name;
+  document.getElementById("modalPrice").textContent = "₹" + item.price;
+  document.getElementById("modalQr").src = customQrImageUrl;
+  document.getElementById("modalUpi").textContent = "UPI ID: " + upiId;
 
-      const msg = नमस्ते अमित राज कार्टून स्टोर! मुझे "${item.name}" (₹${item.price}) खरीदना है। मैंने पेमेंट कर दिया है, स्क्रीनशॉट भेज रहा हूँ।;
-      document.getElementById("waLink").href = https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)};
+  const msg = 'नमस्ते अमित राज कार्टून स्टोर! मुझे "' + item.name + '" (₹' + item.price + ') खरीदना है। मैंने पेमेंट कर दिया है, स्क्रीनशॉट भेज रहा हूँ।';
+  document.getElementById("waLink").href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg);
 
-      document.getElementById("paymentModal").classList.add("show");
-    }
-
-    function closeModal() {
-      document.getElementById("paymentModal").classList.remove("show");
-    }
+  document.getElementById("paymentModal").classList.add("show");
+}
 
     function closeModalOutside(event) {
       if (event.target.id === "paymentModal") {
