@@ -464,20 +464,8 @@
     }
 
 function openPayment(id) {
-  const item = products.find(p => p.id === id);
-  if (!item) return;
-
-  document.getElementById("modalTitle").textContent = item.name;
-  document.getElementById("modalPrice").textContent = "₹" + item.price;
-  document.getElementById("modalQr").src = "WhatsApp Image 2026-12-27 at 7.39.17 AM.jpeg";
-  document.getElementById("modalUpi").textContent = "UPI ID: " + upiId;
-
-  const msg = 'नमस्ते अमित राज कार्टून स्टोर! मुझे "' + item.name + '" (₹' + item.price + ') खरीदना है। मैंने पेमेंट कर दिया है, स्क्रीनशॉट भेज रहा हूँ।';
-  document.getElementById("waLink").href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(msg);
-
-  document.getElementById("paymentModal").classList.add("show");
+window.open("https://rzp.io/rzp/qqxblo1", "_blank");
 }
-
     function closeModalOutside(event) {
       if (event.target.id === "paymentModal") {
         closeModal();
