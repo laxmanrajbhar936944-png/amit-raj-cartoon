@@ -472,9 +472,15 @@
     }
 
 function openPayment(id) {
-      window.open("https://pages.razorpay.com/pl_UGxOL14cvQAEoW/view", "_blank");
+      if (id === 4) {
+        // मोमोज ठेला वाला लिंक
+        window.open("https://pages.razorpay.com/pl_UGxQL14vVOAEnW/view", "_blank");
+      } else if (id === 5) {
+        // नया 2D कार्टून बैकग्राउंड वाला लिंक
+        window.open("https://rzp.io/rzp/QaXfdBt", "_blank");
+      }
     }
-
+ 
     function closeModalOutside(event) {
       if (event.target.id === "paymentModal") {
         closeModal();
