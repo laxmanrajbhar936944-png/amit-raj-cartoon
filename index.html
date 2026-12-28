@@ -464,13 +464,14 @@
     }
 
 function openPayment(id) {
-window.open("https://pages.razorpay.com/pl_UGxQL14vVOAEnW/view", "_blank");
+      window.open("https://pages.razorpay.com/pl_UGxQL14vVOAEnW/view", "_blank");
+    }
+
     function closeModalOutside(event) {
       if (event.target.id === "paymentModal") {
         closeModal();
       }
     }
-
     // शुरुआत में सभी प्रोडक्ट दिखाएं
   renderProducts("all");
  </script>
